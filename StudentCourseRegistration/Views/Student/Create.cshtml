@@ -1,0 +1,72 @@
+@model StudentCourseRegistration.Models.Student
+
+@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="project-card">
+            <div class="project-card-header">
+                <h5 class="mb-0">Student Registration Form</h5>
+            </div>
+
+            <div class="p-4">
+                <p class="text-muted small mb-3">Please fill out the form below to register for a course.</p>
+
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-bold">Full Name</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter student's full name" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-bold">Email Address</label>
+                        <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Course" class="form-label fw-bold">Select Course</label>
+                        <select asp-for="Course" class="form-select">
+                            <option value="">-- Select Course --</option>
+                            <option value="Computer Engineering">Computer Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                        </select>
+                        <span asp-validation-for="Course" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Semester" class="form-label fw-bold">Select Semester</label>
+                        <select asp-for="Semester" class="form-select">
+                            <option value="0">-- Select Semester --</option>
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                <option value="@i">Semester @i</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Semester" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            Register Student
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            Back to Student List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

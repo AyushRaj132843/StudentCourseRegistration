@@ -1,0 +1,51 @@
+@model StudentCourseRegistration.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="project-card">
+            <div class="project-card-header">
+                <h5 class="mb-0">Student Information</h5>
+            </div>
+
+            <div class="p-4">
+                <table class="table table-bordered mb-4">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light" style="width: 35%;">Student ID</th>
+                            <td>@Model.Id</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Full Name</th>
+                            <td>@Model.Name</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Email Address</th>
+                            <td>@Model.Email</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Course</th>
+                            <td>@Model.Course</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Semester</th>
+                            <td>Semester @Model.Semester</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Back to Student List
+                    </a>
+                    <a asp-action="Create" class="btn btn-primary">
+                        Register Another Student
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

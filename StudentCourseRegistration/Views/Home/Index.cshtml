@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="welcome-box text-center mb-4">
+    <h1 class="display-5 fw-bold text-primary mb-3">Student Course Registration System</h1>
+    <p class="lead text-secondary mb-3">
+        Welcome to the Course Registration Portal.
+    </p>
+    <p class="text-muted mb-4" style="max-width: 650px; margin: 0 auto;">
+        This portal allows students to enroll in semester courses and helps maintain all student records easily.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Student" asp-action="Create" class="btn btn-primary btn-lg px-4">
+            Register Student
+        </a>
+        <a asp-controller="Student" asp-action="Index" class="btn btn-success btn-lg px-4">
+            View Registered Students
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="project-card p-4 h-100">
+            <h5 class="fw-bold text-primary mb-2">Student Registration</h5>
+            <p class="text-muted small mb-3">
+                Enter student details including Name, Email, Course branch, and Semester to submit a new course registration.
+            </p>
+            <a asp-controller="Student" asp-action="Create" class="btn btn-outline-primary btn-sm">
+                Go to Registration &raquo;
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="project-card p-4 h-100">
+            <h5 class="fw-bold text-success mb-2">Student Directory</h5>
+            <p class="text-muted small mb-3">
+                Check the list of all registered students, view their selected branches, semesters, and individual details.
+            </p>
+            <a asp-controller="Student" asp-action="Index" class="btn btn-outline-success btn-sm">
+                View Student List &raquo;
+            </a>
+        </div>
+    </div>
+</div>
